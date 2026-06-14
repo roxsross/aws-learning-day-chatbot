@@ -38,6 +38,14 @@ function setupEventListeners() {
             handleSend();
         }
     });
+
+    document.querySelectorAll('.quick-question').forEach((questionBtn) => {
+        questionBtn.addEventListener('click', () => {
+            if (isLoading) return;
+            messageInput.value = questionBtn.textContent.trim();
+            handleSend();
+        });
+    });
 }
 
 // Handle Connect
@@ -83,7 +91,7 @@ async function handleConnect() {
     
     // Clear previous messages and add welcome
     clearMessages();
-    addBotMessage('¡Hola! Soy el asistente de guía escolar. ¡Pregúntame lo que quieras saber sobre la escuela! 😊');
+    addBotMessage('¡Hola! Soy el guia UTNiano. ¡Pregúntame lo que quieras saber sobre la UTN Facultad Regional Resistencia! 😊');
 }
 
 // Handle Disconnect
@@ -115,6 +123,7 @@ async function handleSend() {
     
     // Show loading
     isLoading = true;
+    setQuickQuestionsDisabled(true);
     const loadingId = addLoadingMessage();
     
     try {
@@ -124,18 +133,19 @@ async function handleSend() {
         // Remove loading
         removeMessage(loadingId);
         
-        // Add bot response
-        addBotMessage(response);
+        // Add bot response with simulated streaming
+        await addBotMessage(response, { stream: true });
         
     } catch (error) {
         // Remove loading
         removeMessage(loadingId);
         
         // Show error
-        addBotMessage(`Ocurrió un error: ${error.message}`);
+        await addBotMessage(`Ocurrió un error: ${error.message}`);
         console.error('Error:', error);
     } finally {
         isLoading = false;
+        setQuickQuestionsDisabled(false);
     }
 }
 
@@ -163,6 +173,38 @@ async function invokeAgent(input) {
     return data.response;
 }
 
+function setQuickQuestionsDisabled(disabled) {
+    document.querySelectorAll('.quick-question').forEach((questionBtn) => {
+        questionBtn.disabled = disabled;
+    });
+}
+
+function streamTextIntoElement(element, text) {
+    const chunks = text.match(/\S+\s*/g) || [''];
+    element.textContent = '';
+    scrollToBottom();
+
+    return new Promise((resolve) => {
+        let index = 0;
+
+        function writeNextChunk() {
+            if (index >= chunks.length) {
+                resolve();
+                return;
+            }
+
+            element.textContent += chunks[index];
+            index += 1;
+            scrollToBottom();
+
+            const delay = chunks[index - 1].trim().length > 8 ? 38 : 26;
+            window.setTimeout(writeNextChunk, delay);
+        }
+
+        writeNextChunk();
+    });
+}
+
 // UI Helper Functions
 function addUserMessage(text) {
     const messageDiv = document.createElement('div');
@@ -178,18 +220,37 @@ function addUserMessage(text) {
     scrollToBottom();
 }
 
-function addBotMessage(text) {
+async function addBotMessage(text, options = {}) {
     const messageDiv = document.createElement('div');
     messageDiv.className = 'message bot';
-    messageDiv.innerHTML = `
-        <div class="message-avatar">🎃</div>
-        <div class="message-content">
-            <div class="message-bubble">${escapeHtml(text)}</div>
-            <div class="message-time">${getTimeString()}</div>
-        </div>
-    `;
+
+    const avatarDiv = document.createElement('div');
+    avatarDiv.className = 'message-avatar';
+    avatarDiv.textContent = '🎃';
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+
+    const bubbleDiv = document.createElement('div');
+    bubbleDiv.className = options.stream ? 'message-bubble streaming' : 'message-bubble';
+
+    const timeDiv = document.createElement('div');
+    timeDiv.className = 'message-time';
+    timeDiv.textContent = getTimeString();
+
+    contentDiv.appendChild(bubbleDiv);
+    contentDiv.appendChild(timeDiv);
+    messageDiv.appendChild(avatarDiv);
+    messageDiv.appendChild(contentDiv);
     messagesDiv.appendChild(messageDiv);
-    scrollToBottom();
+
+    if (options.stream) {
+        await streamTextIntoElement(bubbleDiv, text);
+        bubbleDiv.classList.remove('streaming');
+    } else {
+        bubbleDiv.textContent = text;
+        scrollToBottom();
+    }
 }
 
 function addLoadingMessage() {

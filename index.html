@@ -5,13 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AWS Learning Day - Chatbot de Guía Escolar</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>🎃 AWS Learning Day</h1>
-            <p class="subtitle">Chatbot de Guía Escolar</p>
+            <div class="brand-copy">
+                <span class="eyebrow">AWS Learning Day · UTN FRRe</span>
+                <h1>Tu Guía Universitaria</h1>
+                <p class="subtitle">Un asesor para resolver consultas clave de la Facultad Regional Resistencia: ingreso, carreras, becas, calendario académico y servicios.</p>
+                <div class="hero-points" aria-label="Temas principales">
+                    <span>Carreras e ingreso</span>
+                    <span>Becas y calendario</span>
+                    <span>Biblioteca y contacto</span>
+                </div>
+            </div>
+
+            <div class="partner-stack" aria-label="Organizadores y sponsors">
+                <div class="partner-group" aria-label="Organizan">
+                    <span class="partner-label">Organizan</span>
+                    <div class="partner-logos">
+                        <img class="brand-logo brand-logo--ieee" src="assets/img/ieee%20mb%20white%20png.png" alt="IEEE">
+                        <img class="brand-logo brand-logo--utn" src="https://www.frre.utn.edu.ar/static/img/LOGO.png" alt="UTN Facultad Regional Resistencia">
+                    </div>
+                </div>
+
+                <div class="partner-group" aria-label="Sponsors">
+                    <span class="partner-label">Sponsors</span>
+                    <div class="partner-logos">
+                        <img class="brand-logo brand-logo--devlights" src="assets/img/devlights.png" alt="Devlights">
+                        <a class="brand-logo-link" href="https://aws.amazon.com" target="_blank" rel="noopener noreferrer" aria-label="Amazon Web Services">
+                            <img class="brand-logo brand-logo--aws" src="https://www.workshop-rcia.roxs.dev/img/logos/aws.png" alt="Amazon Web Services">
+                        </a>
+                        <a class="brand-logo-link" href="https://roxs.dev" target="_blank" rel="noopener noreferrer" aria-label="roxs.dev">
+                            <img class="brand-logo brand-logo--roxs" src="https://www.workshop-rcia.roxs.dev/img/logos/roxs.svg" alt="roxs.dev">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="event-footer" aria-label="Comunidad del workshop">
+                <p>Comunidad cloud que aprende construyendo</p>
+            </footer>
         </div>
 
         <!-- Connection Panel -->
@@ -47,13 +83,27 @@
                 <div class="agent-info">
                     <div class="agent-avatar">🎃</div>
                     <div>
-                        <div class="agent-name">Asistente de Guía Escolar</div>
+                        <div class="agent-name">Asesor UTNiano</div>
                         <div class="agent-status">
                             <span class="status-dot connected"></span>
                             <span>Conectado</span>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="quick-questions" aria-label="Preguntas rápidas">
+                <span class="quick-questions-label">Preguntas rápidas</span>
+                <button type="button" class="quick-question">¿Qué tecnicaturas ofrece la FRRe?</button>
+                <button type="button" class="quick-question">¿Qué carreras de grado hay?</button>
+                <button type="button" class="quick-question">¿Cómo es el ingreso?</button>
+                <button type="button" class="quick-question">¿Qué documentación necesito?</button>
+                <button type="button" class="quick-question">¿Qué becas hay?</button>
+                <button type="button" class="quick-question">¿Cuándo empiezan los cuatrimestres 2026?</button>
+                <button type="button" class="quick-question">¿Fechas de exámenes finales?</button>
+                <button type="button" class="quick-question">Horario y contacto de biblioteca</button>
+                <button type="button" class="quick-question">¿Quién es el decano?</button>
+                <button type="button" class="quick-question">Ubicación y contacto</button>
             </div>
 
             <!-- Messages -->
